@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Image Converter</h1>
+        <form id="convertForm" method="POST" enctype="multipart/form-data">
+            <label>Select an image to convert:</label>
+            <input type="file" name="file" accept="image/*,application/pdf" required>
+
+            <label>Convert to:</label>
+            <select name="format" required>
+                <option value="" disabled selected>Choose a format</option>
+                <option value="jpeg">JPEG</option>
+                <option value="png">PNG</option>
+                <option value="gif">GIF</option>
+                <option value="tiff">TIFF</option>
+                <option value="pdf">PDF</option>
+            </select>
+
+            <button type="submit">Convert</button>
+        </form>
+
+        <p id="status" class="hidden">⏳ Converting your file, please wait...</p>
+        <p id="done" class="hidden">✅ Conversion complete! Your download should start automatically.</p>
+    </div>
+
+    <script>
+        const form = document.getElementById("convertForm");
+        const status = document.getElementById("status");
+        const done = document.getElementById("done");
+
+        form.addEventListener("submit", () => {
+            status.classList.remove("hidden");
+            done.classList.add("hidden");
+
+            // Show "done" message after a short delay (once download starts)
+            setTimeout(() => {
+                status.classList.add("hidden");
+                done.classList.remove("hidden");
+            }, 2500);
+        });
+    </script>
+</body>
+</html>
